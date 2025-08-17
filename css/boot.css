@@ -1,0 +1,101 @@
+/* Boot Video Overlay Styles */
+.boot-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 1.5s ease-out, visibility 1.5s ease-out;
+}
+.boot-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Video Container */
+.boot-video-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+}
+.boot-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 0;
+}
+
+/* Hilangkan semua kontrol bawaan video */
+.boot-video::-webkit-media-controls,
+.boot-video::-webkit-media-controls-panel,
+.boot-video::-webkit-media-controls-play-button,
+.boot-video::-webkit-media-controls-volume-slider,
+.boot-video::-webkit-media-controls-timeline,
+.boot-video::-webkit-media-controls-current-time-display {
+  display: none !important;
+}
+
+/* Hanya pojok kiri atas */
+.watermark-corner-tl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0px;
+  height: 0px;
+  background: linear-gradient(135deg, 
+    #000000 0%, 
+    #000000 20%, 
+    rgba(0,0,0,0.8) 40%, 
+    rgba(0,0,0,0.4) 60%, 
+    transparent 80%
+  );
+  z-index: 6;
+}
+
+/* Fallback teks boot (jaga-jaga video gagal) */
+.boot-fallback {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  z-index: 10;
+}
+.boot-logo {
+  font-size: 80px;
+  margin-bottom: 20px;
+  animation: bootPulse 2s infinite;
+}
+.boot-text {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px #00ff00;
+}
+.boot-loading {
+  font-size: 14px;
+  animation: bootBlink 1s infinite;
+}
+
+@keyframes bootPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+@keyframes bootBlink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+

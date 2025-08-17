@@ -1,0 +1,333 @@
+/* Enhanced Terminal */
+.terminal {
+  background: #000; color: #00ff00;
+  font-family: 'Courier New', monospace;
+  padding: 10px; height: 100%; overflow-y: auto; font-size: 12px;
+  position: relative;
+}
+.terminal::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(0,255,0,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.terminal-output { margin-bottom: 10px; white-space: pre-wrap; }
+.terminal-input-line { display: flex; align-items: center; }
+.terminal-prompt { 
+  color: #00ff00; margin-right: 5px; 
+  text-shadow: 0 0 5px #00ff00;
+}
+.terminal-input {
+  background: transparent; border: none; color: #00ff00;
+  font-family: 'Courier New', monospace; font-size: 12px; 
+  outline: none; flex: 1; caret-color: #00ff00;
+  text-shadow: 0 0 3px #00ff00;
+}
+
+/* System Panel */
+.system-panel { 
+  background: #f0f0f0; 
+  font-size: 11px; 
+  height: 100%; 
+  position: relative;
+}
+.info-group { 
+  margin-bottom: 15px; 
+  border: 1px inset #c0c0c0; 
+  padding: 10px; 
+  background: #f8f8f8;
+}
+.info-title { 
+  font-weight: bold; 
+  color: #000080; 
+  margin-bottom: 5px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #e0e0e0;
+}
+.info-item { 
+  display: flex; 
+  justify-content: space-between; 
+  margin: 3px 0; 
+  padding: 1px 0;
+}
+.info-item:hover {
+  background: rgba(0,84,227,0.1);
+  padding: 1px 3px;
+  border-radius: 2px;
+}
+
+.progress-bar { 
+  width: 100px; height: 15px; 
+  border: 1px inset #c0c0c0; 
+  background: #c0c0c0; 
+  position: relative; 
+  border-radius: 2px;
+}
+.progress-fill { 
+  height: 100%; 
+  background: linear-gradient(to right, #00ff00, #ffff00, #ff0000); 
+  transition: width 0.3s ease; 
+  border-radius: 1px;
+}
+
+/* Enhanced Real-time Graphs */
+.cpu-graph, .memory-graph, .network-graph {
+  width: 100%; 
+  height: 60px; 
+  border: 1px inset #c0c0c0; 
+  background: linear-gradient(to bottom, #000, #001100);
+  margin: 5px 0; 
+  position: relative; 
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.cpu-graph::before, .network-graph::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(0,255,0,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.graph-line {
+  position: absolute; 
+  bottom: 0; 
+  width: 2px; 
+  background: #00ff00;
+  transition: height 0.1s ease;
+  box-shadow: 0 0 2px currentColor;
+}
+
+/* Security Alert Styles */
+.security-alert {
+  animation: alertSlide 0.3s ease-out;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+@keyframes alertSlide {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Desktop Icon Selection */
+.desktop-icon.selected {
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+  padding: 2px;
+}
+
+.desktop-icon.selected .icon-text {
+  background: rgba(0,84,227,0.8);
+  color: white;
+}
+
+/* Enhanced Whitepaper Content */
+.whitepaper-content {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #333;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 10px;
+  background: #fafafa;
+}
+
+.whitepaper-content h2 {
+  color: #0054e3;
+  margin-bottom: 15px;
+  font-size: 18px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #0054e3;
+  text-shadow: 1px 1px 2px rgba(0,84,227,0.2);
+}
+
+.whitepaper-content h3 {
+  color: #000080;
+  margin: 20px 0 10px 0;
+  font-size: 14px;
+  position: relative;
+}
+
+.whitepaper-content h3::before {
+  content: '';
+  position: absolute;
+  left: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: #000080;
+  border-radius: 50%;
+}
+
+.whitepaper-content ul {
+  margin-left: 25px;
+  margin-bottom: 15px;
+}
+
+.whitepaper-content li {
+  margin-bottom: 5px;
+  position: relative;
+}
+
+.whitepaper-content li::marker {
+  color: #0054e3;
+}
+
+.whitepaper-content p {
+  margin-bottom: 12px;
+  text-align: justify;
+}
+
+.whitepaper-content strong {
+  color: #000080;
+  font-weight: bold;
+}
+
+.whitepaper-content em {
+  color: #666;
+  font-style: italic;
+}
+
+/* Crypto Vault Specific Styles */
+.crypto-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wallet-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff0000;
+  animation: statusBlink 2s infinite;
+}
+
+.wallet-indicator.connected {
+  background: #00ff00;
+  animation: none;
+}
+
+@keyframes statusBlink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.3; }
+}
+
+/* Enhanced scrollbars */
+.terminal::-webkit-scrollbar, 
+.whitepaper-content::-webkit-scrollbar,
+.system-panel::-webkit-scrollbar { 
+  width: 16px; 
+}
+
+.terminal::-webkit-scrollbar-track,
+.whitepaper-content::-webkit-scrollbar-track,
+.system-panel::-webkit-scrollbar-track { 
+  background: #c0c0c0; 
+  border: 1px inset #c0c0c0; 
+}
+
+.terminal::-webkit-scrollbar-thumb,
+.whitepaper-content::-webkit-scrollbar-thumb,
+.system-panel::-webkit-scrollbar-thumb { 
+  background: #808080; 
+  border: 1px outset #808080; 
+}
+
+.terminal::-webkit-scrollbar-thumb:hover,
+.whitepaper-content::-webkit-scrollbar-thumb:hover,
+.system-panel::-webkit-scrollbar-thumb:hover { 
+  background: #606060; 
+}
+
+/* Special terminal scrollbar with green theme */
+.terminal::-webkit-scrollbar-thumb {
+  background: #004400;
+  border: 1px outset #006600;
+}
+
+.terminal::-webkit-scrollbar-thumb:hover {
+  background: #006600;
+}
+
+/* Loading animations for data */
+.loading-data {
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-data::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; right: 100%; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: loading-shimmer 1.5s infinite;
+}
+
+@keyframes loading-shimmer {
+  0% { left: -100%; right: 100%; }
+  100% { left: 100%; right: -100%; }
+}
+
+/* QOR Token Price Display */
+.qor-price {
+  font-family: monospace;
+  font-weight: bold;
+  color: #ffd700;
+  text-shadow: 0 0 5px #ffd700;
+  animation: priceGlow 2s infinite alternate;
+}
+
+@keyframes priceGlow {
+  0% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+/* Security Status Indicators */
+.security-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+}
+
+.security-status::before {
+  content: '🛡️';
+  font-size: 12px;
+}
+
+/* Hardware wallet connection status */
+.hardware-wallet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.wallet-card {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px;
+  text-align: center;
+  background: #f9f9f9;
+  transition: all 0.3s ease;
+}
+
+.wallet-card.connected {
+  border-color: #00ff00;
+  background: rgba(0,255,0,0.1);
+}
+
+.wallet-card.disconnected {
+  border-color: #ff0000;
+  background: rgba(255,0,0,0.1);
+}

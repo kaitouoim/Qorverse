@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qorverse - Fan Project of QorGenius</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/boot.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/windows.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+  </head>
+  <body>
+    <!-- Boot Video Overlay -->
+    <div class="boot-overlay" id="boot-overlay">
+      <div class="boot-video-container">
+        <video class="boot-video" id="boot-video" autoplay muted>
+          <source src="assets/boot.mp4" type="video/mp4" />
+          <!-- Fallback if video fails to load -->
+          <div class="boot-fallback">
+            <div class="boot-logo"></div>
+            <div class="boot-text">QorGenius OS v1.05</div>
+            <div class="boot-loading">Loading...</div>
+          </div>
+        </video>
+
+        <!-- Watermark Overlay Elements -->
+        <div class="watermark-overlay">
+          <div class="watermark-corner-tl"></div>
+          <div class="watermark-corner-tr"></div>
+          <div class="watermark-corner-bl"></div>
+          <div class="watermark-corner-br"></div>
+          <div class="watermark-center"></div>
+          <div class="watermark-bottom-center"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Desktop Environment -->
+    <div class="desktop" id="desktop">
+      <!-- Desktop Icons -->
+      <div
+        class="desktop-icon"
+        style="top: 20px; left: 20px"
+        data-window="terminal"
+      >
+        <div
+          class="icon-image"
+          style="background: linear-gradient(45deg, #000, #333)"
+        ></div>
+        <div class="icon-text">Terminal</div>
+      </div>
+      <div
+        class="desktop-icon"
+        style="top: 20px; left: 100px"
+        data-window="system"
+      >
+        <div
+          class="icon-image"
+          style="background: linear-gradient(45deg, #ff8000, #ff6000)"
+        ></div>
+        <div class="icon-text">System Monitor</div>
+      </div>
+      <div
+        class="desktop-icon"
+        style="top: 20px; left: 180px"
+        data-window="network"
+      >
+        <div
+          class="icon-image"
+          style="background: linear-gradient(45deg, #8000ff, #6000ff)"
+        ></div>
+        <div class="icon-text">Network</div>
+      </div>
+      <div
+        class="desktop-icon"
+        style="top: 100px; left: 20px"
+        data-window="performance"
+      >
+        <div
+          class="icon-image"
+          style="background: linear-gradient(45deg, #ff0080, #ff0060)"
+        ></div>
+        <div class="icon-text">Performance</div>
+      </div>
+      <div
+        class="desktop-icon"
+        style="top: 100px; left: 100px"
+        data-window="crypto"
+      >
+        <div
+          class="icon-image"
+          style="background: linear-gradient(45deg, #ffd700, #ffb347)"
+        ></div>
+        <div class="icon-text">Crypto Vault</div>
+      </div>
+      <div
+        class="desktop-icon"
+        style="top: 100px; left: 180px"
+        data-window="whitepaper"
+      >
+        <div
+          class="icon-image"
+          style="background: linear-gradient(45deg, #4169e1, #0000cd)"
+        ></div>
+        <div class="icon-text">Whitepaper</div>
+      </div>
+
+      <!-- Terminal Window -->
+      <div
+        class="window"
+        id="terminal-window"
+        style="left: 100px; top: 100px; width: 600px; height: 400px"
+      >
+        <div class="window-header">
+          <div class="window-icon"></div>
+          <div class="window-title">QorGenius Terminal v1.05</div>
+          <div class="window-controls">
+            <div
+              class="window-control minimize-btn"
+              data-action="minimize"
+            ></div>
+            <div
+              class="window-control maximize-btn"
+              data-action="maximize"
+            ></div>
+            <div class="window-control close-btn" data-action="close"></div>
+          </div>
+        </div>
+        <div class="window-content">
+          <div class="terminal" id="terminal">
+            <div class="terminal-output" id="terminal-output">
+              QorGenius OS Terminal v1.05 - Secure Edition Welcome to the
+              ultra-secure crypto environment Type 'help' for available commands
+            </div>
+            <div class="terminal-input-line">
+              <span class="terminal-prompt">user@qorgenius:~$</span>
+              <input
+                type="text"
+                class="terminal-input"
+                id="terminal-input"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Monitor Window -->
+      <div
+        class="window minimized"
+        id="system-window"
+        style="left: 150px; top: 150px; width: 500px; height: 600px"
+      >
+        <div class="window-header">
+          <div class="window-icon" style="background: #ff8000"></div>
+          <div class="window-title">Secure System Monitor</div>
+          <div class="window-controls">
+            <div
+              class="window-control minimize-btn"
+              data-action="minimize"
+            ></div>
+            <div
+              class="window-control maximize-btn"
+              data-action="maximize"
+            ></div>
+            <div class="window-control close-btn" data-action="close"></div>
+          </div>
+        </div>
+        <div class="window-content">
+          <div class="system-panel">
+            <div class="info-group">
+              <div class="info-title">System Status</div>
+              <div class="info-item">
+                <span>OS Version:</span><span>QorGenius OS v1.05-Secure</span>
+              </div>
+              <div class="info-item">
+                <span>Session Time:</span><span id="session-time">0:00:00</span>
+              </div>
+              <div class="info-item">
+                <span>Browser:</span><span id="browser-info">Loading...</span>
+              </div>
+              <div class="info-item">
+                <span>Screen:</span><span id="screen-info">Loading...</span>
+              </div>
+              <div class="info-item">
+                <span>Security:</span
+                ><span class="status-online">TPM Active</span>
+              </div>
+              <div class="info-item">
+                <span>Tor Status:</span
+                ><span class="status-online">Connected</span>
+              </div>
+            </div>
+
+            <div class="info-group">
+              <div class="info-title">Real-time Performance</div>
+              <div class="info-item">
+                <span>Memory Usage:</span>
+                <span id="memory-usage">Loading...</span>
+              </div>
+              <div class="cpu-graph" id="cpu-graph"></div>
+
+              <div class="info-item">
+                <span>Connection:</span>
+                <span
+                  ><span class="network-indicator"></span
+                  ><span id="connection-status">Secure</span></span
+                >
+              </div>
+              <div class="info-item">
+                <span>Download Speed:</span>
+                <span id="download-speed">Measuring...</span>
+              </div>
+            </div>
+
+            <div class="info-group">
+              <div class="info-title">Security Features</div>
+              <div class="info-item">
+                <span>Secure Boot:</span
+                ><span class="status-online">UEFI + TPM</span>
+              </div>
+              <div class="info-item">
+                <span>File System:</span><span>Read-only SquashFS</span>
+              </div>
+              <div class="info-item">
+                <span>Process Isolation:</span
+                ><span class="status-online">Active</span>
+              </div>
+              <div class="info-item">
+                <span>Memory Erasure:</span
+                ><span class="status-online">Enabled</span>
+              </div>
+            </div>
+
+            <div class="weather-widget" id="weather-widget">
+              <div>Weather Information</div>
+              <div id="weather-info">Using Geolocation API...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Network Window -->
+      <div
+        class="window minimized"
+        id="network-window"
+        style="left: 200px; top: 200px; width: 450px; height: 400px"
+      >
+        <div class="window-header">
+          <div class="window-icon" style="background: #8000ff"></div>
+          <div class="window-title">Secure Network Monitor</div>
+          <div class="window-controls">
+            <div
+              class="window-control minimize-btn"
+              data-action="minimize"
+            ></div>
+            <div
+              class="window-control maximize-btn"
+              data-action="maximize"
+            ></div>
+            <div class="window-control close-btn" data-action="close"></div>
+          </div>
+        </div>
+        <div class="window-content">
+          <div class="system-panel">
+            <div class="info-group">
+              <div class="info-title">Secure Connection Details</div>
+              <div class="info-item">
+                <span>Status:</span
+                ><span id="online-status" class="status-online">Secure</span>
+              </div>
+              <div class="info-item">
+                <span>Tor Circuit:</span
+                ><span class="status-online">Active</span>
+              </div>
+              <div class="info-item">
+                <span>VPN Status:</span
+                ><span class="status-online">WireGuard</span>
+              </div>
+              <div class="info-item">
+                <span>DNS:</span><span>DNS-over-HTTPS</span>
+              </div>
+              <div class="info-item">
+                <span>Connection Type:</span
+                ><span id="connection-type">Loading...</span>
+              </div>
+            </div>
+
+            <div class="info-group">
+              <div class="info-title">Real-time Network Graph</div>
+              <div class="network-graph" id="network-graph"></div>
+            </div>
+
+            <div class="info-group">
+              <div class="info-title">Official Links</div>
+              <div style="margin: 10px 0">
+                <button
+                  onclick="window.open('https://qorgenius-os.xyz/', '_blank')"
+                  class="btn primary"
+                >
+                  🌐 Official Website
+                </button>
+                <button
+                  onclick="window.open('https://x.com/QorGeniusOS', '_blank')"
+                  class="btn twitter"
+                >
+                  🦅 Twitter/X Profile
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Performance Window -->
+      <div
+        class="window minimized"
+        id="performance-window"
+        style="left: 250px; top: 250px; width: 400px; height: 350px"
+      >
+        <div class="window-header">
+          <div class="window-icon" style="background: #ff0080"></div>
+          <div class="window-title">Performance Dashboard</div>
+          <div class="window-controls">
+            <div
+              class="window-control minimize-btn"
+              data-action="minimize"
+            ></div>
+            <div
+              class="window-control maximize-btn"
+              data-action="maximize"
+            ></div>
+            <div class="window-control close-btn" data-action="close"></div>
+          </div>
+        </div>
+        <div class="window-content">
+          <div class="system-panel">
+            <div class="info-group">
+              <div class="info-title">Battery & Power</div>
+              <div class="info-item">
+                <span>Battery:</span>
+                <span id="battery-status">
+                  <div class="battery-indicator" style="display: inline-block">
+                    <div class="battery-fill" id="battery-fill"></div>
+                  </div>
+                  <span id="battery-level">Loading...</span>
+                </span>
+              </div>
+              <div class="info-item">
+                <span>Charging:</span
+                ><span id="charging-status">Loading...</span>
+              </div>
+            </div>
+
+            <div class="info-group">
+              <div class="info-title">Device Sensors</div>
+              <div class="info-item">
+                <span>Location:</span><span id="geolocation">Loading...</span>
+              </div>
+              <div class="info-item">
+                <span>Language:</span><span id="language">Loading...</span>
+              </div>
+              <div class="info-item">
+                <span>Timezone:</span><span id="timezone">Loading...</span>
+              </div>
+            </div>
+
+            <div class="info-group">
+              <div class="info-title">Storage</div>
+              <div class="info-item">
+                <span>Storage Quota:</span
+                ><span id="storage-quota">Loading...</span>
+              </div>
+              <div class="info-item">
+                <span>Used Space:</span
+                ><span id="storage-used">Loading...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Crypto Vault Window -->
+      <div
+        class="window minimized"
+        id="crypto-window"
+        style="left: 300px; top: 300px; width: 450px; height: 500px"
+      >
+        <div class="window-header">
+          <div class="window-icon" style="background: #ffd700"></div>
+          <div class="window-title">Crypto Vault - Secure Wallet</div>
+          <div class="window-controls">
+            <div
+              class="window-control minimize-btn"
+              data-action="minimize"
+            ></div>
+            <div
+              class="window-control maximize-btn"
+              data-action="maximize"
+            ></div>
+            <div class="window-control close-btn" data-action="close"></div>
+          </div>
+        </div>
+        <div class="window-content">
+          <div class="system-panel">
+            <div class="info-group">
+              <div class="info-title">Hardware Wallets</div>
+              <div class="info-item">
+                <span>Ledger:</span
+                ><span id="ledger-status" class="status-warning"
+                  >Not Connected</span
+                >
+              </div>
+              <div class="info-item">
+                <span>Trezor:</span
+                ><span id="trezor-status" class="status-warning"
+                  >Not Connected</span
+                >
+              </div>
+              <div class="info-item">
+                <span>HSM:</span><span class="status-online">Available</span>
+              </div>
+            </div>
+
+            <div class="info-group">
+              <div class="info-title">Security Status</div>
+              <div class="info-item">
+                <span>TPM Attestation:</span
+                ><span class="status-online">Verified</span>
+              </div>
+              <div class="info-item">
+                <span>Secure Enclave:</span
+                ><span class="status-online">Active</span>
+              </div>
+              <div class="info-item">
+                <span>AI Contract Audit:</span
+                ><span class="status-online">Ready</span>
+              </div>
+              <div class="info-item">
+                <span>Memory Protection:</span
+                ><span class="status-online">Enabled</span>
+              </div>
+            </div>
+
+            <div class="info-group">
+              <div class="info-title">DApp Store</div>
+              <div style="margin: 10px 0">
+                <button class="btn primary">Verified DApps</button>
+                <button class="btn primary">Smart Contract Audit</button>
+                <button class="btn primary">QOR Token Info</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Whitepaper Window -->
+      <div
+        class="window minimized"
+        id="whitepaper-window"
+        style="left: 350px; top: 100px; width: 600px; height: 500px"
+      >
+        <div class="window-header">
+          <div class="window-icon" style="background: #4169e1"></div>
+          <div class="window-title">
+            QorGenius OS - Technical Whitepaper v1.05
+          </div>
+          <div class="window-controls">
+            <div
+              class="window-control minimize-btn"
+              data-action="minimize"
+            ></div>
+            <div
+              class="window-control maximize-btn"
+              data-action="maximize"
+            ></div>
+            <div class="window-control close-btn" data-action="close"></div>
+          </div>
+        </div>
+        <div class="window-content">
+          <div class="whitepaper-content">
+            <h2>QorGenius OS v1.05</h2>
+            <p><strong>Ultra-Secure OS for Web3 Operations</strong></p>
+            <p>
+              <em
+                >Version 1.05 | Date: 8/17/2025 | Status: Active Development</em
+              >
+            </p>
+
+            <h3>Vision & Value</h3>
+            <p>
+              Ultra-secure OS designed for Web3 operations with familiar Windows
+              XP interface, making advanced security accessible to everyone.
+            </p>
+
+            <h3>Key Security Features</h3>
+            <ul>
+              <li><strong>Secure Boot:</strong> UEFI Secure Boot + TPM 2.0</li>
+              <li>
+                <strong>Immutable System:</strong> Read-only SquashFS filesystem
+              </li>
+              <li>
+                <strong>Anonymous Routing:</strong> Tor and VPN by default
+              </li>
+              <li>
+                <strong>Process Isolation:</strong> Advanced sandbox for each
+                app
+              </li>
+              <li>
+                <strong>AI Audit:</strong> Automatic smart contract verification
+              </li>
+              <li>
+                <strong>Memory Erasure:</strong> Automatic sensitive data
+                cleaning
+              </li>
+            </ul>
+
+            <h3>QOR Token Utilities</h3>
+            <ul>
+              <li>Decentralized Governance</li>
+              <li>Security Staking & Rewards</li>
+              <li>Premium Services Access</li>
+              <li>Security Bounty Program</li>
+            </ul>
+
+            <h3>Roadmap 2025</h3>
+            <p><strong>Q1 2025 - COMPLETED ✅</strong></p>
+            <ul>
+              <li>OS Architecture completed</li>
+              <li>Security audit passed</li>
+              <li>Multi-wallet integration</li>
+            </ul>
+
+            <p><strong>Q2-Q4 2025 - IN PROGRESS </strong></p>
+            <ul>
+              <li>Public beta launch</li>
+              <li>Cross-chain bridge integration</li>
+              <li>Post-quantum cryptography</li>
+            </ul>
+
+            <div style="margin-top: 20px; text-align: center">
+              <button
+                onclick="window.open('https://qorgenius-os.xyz/', '_blank')"
+                class="btn primary"
+              >
+                🌐 Visit Website
+              </button>
+              <button
+                onclick="window.open('https://qorgenius-os.xyz/whitepaper', '_blank')"
+                class="btn twitter"
+              >
+                📄 Full Whitepaper
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div class="taskbar" id="taskbar">
+      <div class="start-button" id="start-button">Start</div>
+      <div class="taskbar-items" id="taskbar-items"></div>
+      <div class="system-tray">
+        <div class="security-indicators">
+          <span class="security-icon tmp-active" title="TPM Active">🔒</span>
+          <span class="security-icon tor-active" title="Tor Connected">🌐</span>
+          <span class="security-icon" title="QOR Token">🪙</span>
+        </div>
+        <span id="current-time">00:00:00</span>
+        <span id="current-date">01/01/2024</span>
+      </div>
+    </div>
+    <!-- Footer - Add this before closing </body> tag -->
+    <footer class="desktop-footer" id="desktop-footer">
+      <div class="footer-content">
+        <div class="footer-left">
+          <div class="footer-logo">
+            <span class="logo-icon">🖥️</span>
+            <span class="logo-text">QorGenius OS</span>
+          </div>
+          <div class="footer-copyright">
+            <p>&copy; 2025 Qorverse - A Fan Project Inspired by QorGenius OS</p>
+            <p class="footer-subtitle">Developed by @SwordEyz-Emonymous</p>
+          </div>
+        </div>
+
+        <div class="footer-center">
+          <div class="footer-links">
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Terms of Service</a>
+            <a href="#" class="footer-link">Documentation</a>
+            <a href="#" class="footer-link">Support</a>
+          </div>
+        </div>
+
+        <div class="footer-right">
+          <div class="social-links">
+            <a
+              href="https://x.com/SwordEyz"
+              target="_blank"
+              class="social-link twitter"
+              title="Follow us on Twitter/X"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="https://github.com/kaitouoim"
+              target="_blank"
+              class="social-link github"
+              title="View source on GitHub"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="https://qorgenius-os.xyz/"
+              target="_blank"
+              class="social-link website"
+              title="Visit Official Website"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <div class="footer-version">
+            <span class="version-badge">v1.05</span>
+            <span class="build-info">Build 2025.08.17</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-disclaimer">
+          <p>
+            ⚠️ This is a demonstration interface. All feature is in active
+            development.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <!-- Scripts (ES Modules) -->
+    <script type="module" src="./js/qoros.js"></script>
+    <script type="module" src="./js/boot.js"></script>
+    <script type="module" src="./js/footer.js"></script>
+  </body>
+</html>

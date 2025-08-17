@@ -1,0 +1,561 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Tahoma', 'MS Sans Serif', sans-serif;
+  background: linear-gradient(45deg, #1e3c72, #2a5298);
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Desktop Background */
+.desktop {
+  width: 100%;
+  height: calc(100vh - 40px);
+  position: relative;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)" /></svg>');
+}
+
+/* Taskbar */
+.taskbar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: 40px;
+  background: linear-gradient(to bottom, #245dd4, #1f4ba5);
+  border-top: 1px solid #3a6ee8;
+  display: flex; align-items: center;
+  padding: 0 5px; z-index: 1000;
+}
+
+.start-button {
+  background: linear-gradient(to bottom, #3a6ee8, #1f4ba5);
+  border: 1px outset #4a7ef0; color: white;
+  padding: 5px 15px; margin-right: 5px; cursor: pointer;
+  border-radius: 2px; font-weight: bold; user-select: none;
+}
+.start-button:active { border: 1px inset #4a7ef0; }
+
+.taskbar-items { flex: 1; display: flex; gap: 2px; }
+.taskbar-item {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white; padding: 5px 10px; cursor: pointer;
+  border-radius: 2px; max-width: 150px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; font-size: 11px;
+}
+.taskbar-item.active {
+  background: rgba(255,255,255,0.2);
+  border: 1px inset rgba(255,255,255,0.3);
+}
+
+.system-tray { 
+  display: flex; align-items: center; gap: 10px; 
+  margin-left: auto; color: white; font-size: 11px; 
+}
+
+/* Security Indicators in System Tray */
+.security-indicators {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 10px;
+}
+
+.security-icon {
+  font-size: 14px;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.security-icon.tpm-active,
+.security-icon.tor-active {
+  opacity: 1;
+  animation: securityPulse 2s infinite;
+}
+
+@keyframes securityPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Desktop Icons */
+.desktop-icon {
+  position: absolute; width: 64px; text-align: center; 
+  cursor: pointer; user-select: none;
+  color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.desktop-icon:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+.icon-image { 
+  width: 32px; height: 32px; 
+  margin: 0 auto 5px; border: 1px solid #fff; 
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+.icon-text { 
+  font-size: 10px; background: rgba(0,0,0,0.6); 
+  padding: 2px 4px; border-radius: 2px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Buttons */
+.btn { 
+  width: 100%; padding: 8px; margin: 2px 0; 
+  color: white; border: 1px outset; cursor: pointer; 
+  font-size: 11px; border-radius: 2px;
+  transition: all 0.2s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.btn.primary { background: #0054e3; border-color: #0054e3; }
+.btn.twitter { background: #1da1f2; border-color: #1da1f2; }
+
+/* Status colors */
+.status-online { color: #00ff00; font-weight: bold; }
+.status-warning { color: #ffff00; font-weight: bold; }
+.status-error { color: #ff0000; font-weight: bold; }
+
+/* Network Indicator Animation */
+.network-indicator {
+  display: inline-block; 
+  width: 8px; height: 8px; 
+  border-radius: 50%;
+  background: #00ff00; 
+  margin-right: 5px;
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 6px #00ff00;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.8); }
+}
+
+/* Weather Widget */
+.weather-widget {
+  background: rgba(255,255,255,0.1); 
+  border-radius: 5px; 
+  padding: 10px; 
+  margin: 10px 0;
+  color: white; 
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Battery Indicator */
+.battery-indicator {
+  width: 30px; height: 15px; 
+  border: 2px solid #fff; 
+  border-radius: 2px;
+  position: relative; 
+  margin-right: 5px;
+  display: inline-block;
+}
+
+.battery-indicator::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 4px;
+  width: 2px;
+  height: 7px;
+  background: #fff;
+  border-radius: 0 1px 1px 0;
+}
+
+.battery-fill {
+  height: 100%; 
+  background: #00ff00; 
+  border-radius: 1px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+/* Whitepaper Content Styling */
+.whitepaper-content {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #333;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 5px;
+}
+
+.whitepaper-content h2 {
+  color: #0054e3;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.whitepaper-content h3 {
+  color: #000080;
+  margin: 15px 0 8px 0;
+  font-size: 13px;
+}
+
+.whitepaper-content ul {
+  margin-left: 20px;
+  margin-bottom: 10px;
+}
+
+.whitepaper-content li {
+  margin-bottom: 3px;
+}
+
+.whitepaper-content p {
+  margin-bottom: 8px;
+}
+
+/* Enhanced scrollbar for whitepaper */
+.whitepaper-content::-webkit-scrollbar { width: 12px; }
+.whitepaper-content::-webkit-scrollbar-track { 
+  background: #f0f0f0; 
+  border: 1px inset #c0c0c0; 
+}
+.whitepaper-content::-webkit-scrollbar-thumb { 
+  background: #c0c0c0; 
+  border: 1px outset #c0c0c0; 
+}
+.whitepaper-content::-webkit-scrollbar-thumb:hover { 
+  background: #a0a0a0; 
+}
+/* Footer Styles - Always Visible Below Taskbar */
+
+.desktop-footer {
+  position: fixed;
+  bottom: 0; /* Changed from 40px to 0 to be at very bottom */
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, 
+    rgba(0, 0, 0, 0.95) 0%, 
+    rgba(20, 20, 20, 0.98) 100%
+  );
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 800; /* Lower than taskbar (1000) but above desktop */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transform: translateY(0); /* Always visible */
+  transition: none; /* Remove transition for always visible state */
+  padding-bottom: 0; /* Remove extra bottom padding */
+}
+
+/* Adjust taskbar to be above footer */
+.taskbar {
+  position: fixed; 
+  bottom: 120px; /* Adjusted to sit above footer */
+  left: 0; 
+  right: 0;
+  height: 40px;
+  background: linear-gradient(to bottom, #245dd4, #1f4ba5);
+  border-top: 1px solid #3a6ee8;
+  display: flex; 
+  align-items: center;
+  padding: 0 5px; 
+  z-index: 1000; /* Keep taskbar above footer */
+}
+
+/* Adjust desktop height to accommodate both taskbar and footer */
+.desktop {
+  width: 100%;
+  height: calc(100vh - 160px); /* Reduced to make room for both taskbar and footer */
+  position: relative;
+  background: url('../assets/qor.png') no-repeat center center;
+  background-size: cover;
+}
+
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 25px; /* Reduced padding for more compact look */
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  font-size: 20px; /* Slightly smaller for compact design */
+  filter: drop-shadow(0 0 8px rgba(0, 200, 255, 0.5));
+}
+
+.logo-text {
+  font-size: 16px; /* Slightly smaller */
+  font-weight: 700;
+  background: linear-gradient(45deg, #00c8ff, #0080ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.5px;
+}
+
+.footer-copyright {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-copyright p {
+  margin: 0;
+  font-size: 12px; /* Slightly smaller */
+  line-height: 1.3;
+}
+
+.footer-subtitle {
+  font-size: 10px !important; /* Smaller subtitle */
+  color: rgba(255, 255, 255, 0.5) !important;
+  font-style: italic;
+}
+
+.footer-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px; /* Slightly reduced gap */
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 12px; /* Slightly smaller */
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.footer-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00c8ff, #0080ff);
+  transition: width 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #00c8ff;
+  transform: translateY(-1px);
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Slightly reduced gap */
+}
+
+.social-links {
+  display: flex;
+  gap: 10px; /* Reduced gap for compact design */
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px; /* Slightly smaller */
+  height: 32px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px; /* Slightly smaller radius */
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.social-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.social-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.social-link:hover::before {
+  left: 100%;
+}
+
+.social-link.twitter:hover {
+  background: linear-gradient(135deg, #1da1f2, #0d8bd9);
+  color: white;
+  border-color: #1da1f2;
+}
+
+.social-link.github:hover {
+  background: linear-gradient(135deg, #333, #24292e);
+  color: white;
+  border-color: #333;
+}
+
+.social-link.website:hover {
+  background: linear-gradient(135deg, #00c8ff, #0080ff);
+  color: white;
+  border-color: #00c8ff;
+}
+
+.footer-version {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px; /* Reduced gap */
+}
+
+.version-badge {
+  background: linear-gradient(135deg, #00c8ff, #0080ff);
+  color: white;
+  padding: 2px 6px; /* Smaller padding */
+  border-radius: 10px; /* Smaller radius */
+  font-size: 10px; /* Smaller font */
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 6px rgba(0, 200, 255, 0.3);
+}
+
+.build-info {
+  font-size: 9px; /* Smaller font */
+  color: rgba(255, 255, 255, 0.4);
+  font-family: 'Courier New', monospace;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 6px 25px; /* Reduced padding */
+  text-align: center;
+}
+
+.footer-disclaimer {
+  color: rgba(255, 200, 0, 0.8);
+  font-size: 10px; /* Smaller font */
+}
+
+.footer-disclaimer p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px; /* Reduced gap */
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .taskbar {
+    bottom: 100px; /* Adjust for smaller footer */
+  }
+  
+  .desktop {
+    height: calc(100vh - 140px); /* Adjust for responsive */
+  }
+  
+  .footer-content {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 25px;
+  }
+  
+  .footer-left,
+  .footer-center,
+  .footer-right {
+    width: 100%;
+  }
+  
+  .footer-center {
+    justify-content: center;
+  }
+  
+  .footer-right {
+    justify-content: space-between;
+  }
+  
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .taskbar {
+    bottom: 90px; /* Further adjust for mobile */
+  }
+  
+  .desktop {
+    height: calc(100vh - 130px);
+  }
+  
+  .footer-left {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+  
+  .footer-links {
+    gap: 8px;
+  }
+  
+  .footer-link {
+    font-size: 11px;
+  }
+  
+  .social-link {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .social-link svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Special effect for always-visible footer */
+.desktop-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(0, 200, 255, 0.5) 50%, 
+    transparent 100%
+  );
+  animation: footerGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes footerGlow {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.8; }
+}
